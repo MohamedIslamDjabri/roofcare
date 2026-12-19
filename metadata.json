@@ -1,0 +1,6 @@
+{
+  "name": "Roofcare (Midlands) Limited",
+  "description": "Official website for Roofcare (Midlands) Limited — roofing specialists across Nottingham, Radford, Moira, and the Midlands.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand-red: #C8102E;
+  --color-brand-charcoal: #181C20;
+  --color-primary: #9E001F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #C8102E;
+  --color-on-primary-container: #FFFFFF;
+  --color-secondary: #43474C;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #E0E3E8;
+  --color-on-secondary-container: #181C20;
+  --color-tertiary: #005468;
+  --color-on-tertiary: #FFFFFF;
+  --color-background: #F7F9FF;
+  --color-on-background: #181C20;
+  --color-surface: #F7F9FF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F1F4F9;
+  --color-surface-container: #EBEEF3;
+  --color-surface-container-high: #E5E8EE;
+  --color-on-surface: #181C20;
+  --color-on-surface-variant: #43474C;
+  --color-outline: #74777C;
+  --color-outline-variant: #C3C7CC;
+  --color-inverse-surface: #181C20;
+  --color-inverse-on-surface: #EEF1F6;
+  --color-inverse-primary: #FFB3B1;
+  --color-success: #15803D;
+  --color-whatsapp: #16A34A;
+  --color-warning: #B45309;
+  --color-amber-accent: #F59E0B;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  --font-display: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-title: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-gutter-xs: 0.25rem;
+  --spacing-gutter-sm: 0.5rem;
+  --spacing-gutter-md: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  --spacing-gutter-xl: 2rem;
+  --spacing-section-sm: 3rem;
+  --spacing-section-lg: 4.5rem;
+  --spacing-page-margin: 1.5rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-headline);
+  }
+}
+
+@keyframes subtle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-18px, 12px) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-float-subtle {
+  animation: subtle-float 6s ease-in-out infinite;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 10s ease-in-out infinite;
+}
+
+.cta-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  transform: translateX(-160%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-shine:hover::after,
+.cta-shine:focus-visible::after {
+  transform: translateX(320%) skewX(-22deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
