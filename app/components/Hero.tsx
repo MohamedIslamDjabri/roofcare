@@ -9,18 +9,10 @@ import {
   PlayCircle,
 } from "lucide-react";
 import { GuaranteeIcon } from "@/Components/IconMap";
-import {
-  AnimatedCounter,
-  MotionItem,
-  MotionStagger,
-} from "@/Components/MotionReveal";
+import { MotionItem, MotionStagger } from "@/Components/MotionReveal";
 import { siteData } from "@/Constants/data";
 import AiVoiceTriggerButton from "./AiVoiceTriggerButton";
-import {
-  HeroEntrance,
-  HeroHeadlineReveal,
-  HeroParallaxFrame,
-} from "./HeroMotion";
+import { HeroEntrance, HeroParallaxFrame } from "./HeroMotion";
 
 export default function Hero() {
   return (
@@ -67,39 +59,40 @@ export default function Hero() {
               </div>
             </HeroEntrance>
 
-            <HeroHeadlineReveal delay={0.14}>
+            <HeroEntrance delay={0.14}>
               <h1 className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.1] text-white text-balance">
                 {siteData.hero.title}
               </h1>
-            </HeroHeadlineReveal>
+            </HeroEntrance>
 
-            <HeroEntrance delay={0.26}>
+            <HeroEntrance delay={0.24}>
               <p className="text-base sm:text-lg text-inverse-on-surface/90 leading-relaxed max-w-xl">
                 {siteData.hero.description}
               </p>
             </HeroEntrance>
 
-            <ul className="flex flex-col gap-2.5 pt-1">
-              {siteData.hero.highlights.map((highlight, idx) => (
-                <li key={highlight}>
-                  <HeroEntrance delay={0.34 + idx * 0.06} direction="up">
-                    <div className="flex items-start gap-2.5 text-sm sm:text-[15px] text-inverse-on-surface font-medium">
-                      <CheckCircle2
-                        className="w-5 h-5 text-amber-accent shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <span>{highlight}</span>
-                    </div>
-                  </HeroEntrance>
-                </li>
-              ))}
-            </ul>
+            <HeroEntrance delay={0.34}>
+              <ul className="flex flex-col gap-2.5 pt-1">
+                {siteData.hero.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-start gap-2.5 text-sm sm:text-[15px] text-inverse-on-surface font-medium"
+                  >
+                    <CheckCircle2
+                      className="w-5 h-5 text-amber-accent shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+            </HeroEntrance>
 
-            <HeroEntrance delay={0.58}>
+            <HeroEntrance delay={0.44}>
               <div className="flex flex-wrap items-center gap-3 pt-3">
                 <Link
                   href={siteData.hero.primaryCTA.href}
-                  className="cta-shine group inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-primary text-white font-semibold text-sm sm:text-[15px] px-6 py-3.5 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="group inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-primary text-white font-semibold text-sm sm:text-[15px] px-6 py-3.5 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <ClipboardList className="w-4 h-4" aria-hidden="true" />
                   <span>{siteData.hero.primaryCTA.label}</span>
@@ -138,20 +131,18 @@ export default function Hero() {
 
           {/* Right Experience Emblem */}
           <HeroEntrance
-            delay={0.42}
+            delay={0.38}
             direction="right"
             className="hidden lg:flex shrink-0"
           >
-            <div className="animate-float-subtle flex flex-col items-center justify-center bg-[#0F141A]/75 backdrop-blur-xs border border-white/25 hover:border-amber-accent/70 rounded-lg px-7 py-5 text-center shadow-lg transition-colors duration-300">
+            <div className="flex flex-col items-center justify-center bg-[#0F141A]/75 backdrop-blur-xs border border-white/25 hover:border-amber-accent/60 rounded-lg px-7 py-5 text-center shadow-lg transition-all duration-300 hover:-translate-y-1">
               <Award
                 className="w-8 h-8 text-amber-accent mb-1.5"
                 aria-hidden="true"
               />
-              <AnimatedCounter
-                value={siteData.hero.experienceBadgeValue}
-                duration={1.3}
-                className="font-display text-4xl font-extrabold text-white leading-none tabular-nums"
-              />
+              <span className="font-display text-4xl font-extrabold text-white leading-none tabular-nums">
+                {siteData.hero.experienceBadgeValue}
+              </span>
               <span className="mt-1.5 text-xs font-bold tracking-widest text-amber-100 uppercase">
                 {siteData.hero.experienceBadgeLine1}
               </span>

@@ -12,7 +12,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
   return (
     <Link
       href={`/services/${service.slug}`}
-      className="group relative bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-primary/80 hover:shadow-[0_18px_36px_rgba(24,28,32,0.13)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="group bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-primary hover:shadow-[0_14px_30px_rgba(24,28,32,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <div>
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-container">
@@ -21,20 +21,20 @@ export default function ServiceCard({ service }: ServiceCardProps) {
             alt={service.image.alt}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-108"
             referrerPolicy="no-referrer"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+            className="absolute inset-0 bg-brand-charcoal/0 group-hover:bg-brand-charcoal/15 transition-colors duration-300 pointer-events-none"
             aria-hidden="true"
           />
         </div>
 
         <div className="relative px-6 pb-4 pt-9 flex flex-col items-center text-center">
-          <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-surface-container-lowest border border-outline-variant/80 shadow-sm flex items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-110 group-hover:border-brand-red group-hover:bg-brand-red group-hover:shadow-lg">
+          <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-surface-container-lowest border border-outline-variant/80 shadow-sm flex items-center justify-center transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-105 group-hover:border-brand-red group-hover:bg-brand-red group-hover:shadow-md">
             <ServiceIcon
               name={service.icon}
-              className="w-6 h-6 text-brand-red transition-all duration-300 group-hover:text-white group-hover:scale-110 group-hover:-rotate-6"
+              className="w-6 h-6 text-brand-red transition-all duration-300 group-hover:text-white group-hover:scale-110"
             />
           </div>
 
@@ -51,16 +51,11 @@ export default function ServiceCard({ service }: ServiceCardProps) {
         <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-brand-red transition-colors duration-150">
           <span>{service.ctaLabel}</span>
           <ArrowRight
-            className="w-4 h-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5"
+            className="w-4 h-4 transition-transform duration-200 ease-out group-hover:translate-x-1.5"
             aria-hidden="true"
           />
         </span>
       </div>
-
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-brand-red scale-x-0 origin-left transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-      />
     </Link>
   );
 }

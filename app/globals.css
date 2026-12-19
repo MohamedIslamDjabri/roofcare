@@ -75,62 +75,6 @@
   }
 }
 
-@keyframes subtle-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes ambient-drift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: translate(-18px, 12px) scale(1.08);
-    opacity: 1;
-  }
-}
-
-.animate-float-subtle {
-  animation: subtle-float 6s ease-in-out infinite;
-}
-
-.animate-ambient-drift {
-  animation: ambient-drift 10s ease-in-out infinite;
-}
-
-.cta-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.cta-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  transform: translateX(-160%) skewX(-22deg);
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 100%
-  );
-  pointer-events: none;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.cta-shine:hover::after,
-.cta-shine:focus-visible::after {
-  transform: translateX(320%) skewX(-22deg);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

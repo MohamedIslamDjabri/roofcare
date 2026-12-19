@@ -181,7 +181,7 @@ export default function Gallery({
           <MotionReveal delay={0.1} className="flex justify-center pt-1">
             <Link
               href={siteData.gallerySection.viewMoreHref}
-              className="cta-shine group inline-flex items-center gap-2 bg-brand-red hover:bg-primary text-white text-sm font-semibold px-6 py-3 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 bg-brand-red hover:bg-primary text-white text-sm font-semibold px-6 py-3 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.98]"
             >
               <span>{siteData.pages.homeProjectsCtaLabel}</span>
               <ArrowRight

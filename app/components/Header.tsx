@@ -16,7 +16,6 @@ import {
   X,
 } from "lucide-react";
 import { PREMIUM_EASE } from "@/Components/MotionReveal";
-import ScrollProgress from "@/Components/ScrollProgress";
 import { siteData } from "@/Constants/data";
 import { cn } from "@/lib/utils";
 
@@ -318,7 +317,7 @@ export default function Header() {
             <Link
               href={siteData.navigation.cta.href}
               onClick={handleNavClick}
-              className="cta-shine group hidden sm:inline-flex items-center gap-2 bg-brand-red hover:bg-primary text-on-primary text-sm font-semibold px-5 py-2.5 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] whitespace-nowrap shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="group hidden sm:inline-flex items-center gap-2 bg-brand-red hover:bg-primary text-on-primary text-sm font-semibold px-5 py-2.5 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] whitespace-nowrap shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span>{siteData.navigation.cta.label}</span>
               <ArrowRight
@@ -510,7 +509,6 @@ export default function Header() {
             </motion.div>
           )}
         </AnimatePresence>
-        <ScrollProgress />
       </header>
     </>
   );

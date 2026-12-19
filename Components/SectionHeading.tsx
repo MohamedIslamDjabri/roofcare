@@ -1,4 +1,3 @@
-import { AnimatedAccentLine } from "@/Components/MotionReveal";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -33,9 +32,9 @@ export default function SectionHeading({
     >
       {eyebrow && !showRuleLines && (
         <div className="inline-flex items-center gap-2.5">
-          <AnimatedAccentLine
-            origin="left"
+          <span
             className="h-[2px] w-7 bg-brand-red shrink-0"
+            aria-hidden="true"
           />
           <span
             className={cn(
@@ -50,10 +49,9 @@ export default function SectionHeading({
 
       {showRuleLines ? (
         <div className="flex items-center justify-center gap-4 w-full">
-          <AnimatedAccentLine
-            origin="right"
-            delay={0.12}
+          <span
             className="hidden sm:block h-[2px] w-12 md:w-20 bg-brand-red shrink-0"
+            aria-hidden="true"
           />
           <h2
             className={cn(
@@ -63,10 +61,9 @@ export default function SectionHeading({
           >
             {title}
           </h2>
-          <AnimatedAccentLine
-            origin="left"
-            delay={0.12}
+          <span
             className="hidden sm:block h-[2px] w-12 md:w-20 bg-brand-red shrink-0"
+            aria-hidden="true"
           />
         </div>
       ) : (

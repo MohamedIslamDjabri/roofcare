@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import MotionReveal, { AnimatedAccentLine } from "@/Components/MotionReveal";
+import MotionReveal from "@/Components/MotionReveal";
 import type { BreadcrumbItem } from "@/types";
 
 interface PageHeroProps {
@@ -23,13 +23,11 @@ export default function PageHero({
       {/* Subtle architectural diagonal crimson accent glow */}
       <div
         aria-hidden="true"
-        className="animate-ambient-drift pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-red/14 blur-3xl"
+        className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-brand-red/12 blur-3xl"
       />
-      <AnimatedAccentLine
-        immediate
-        origin="left"
-        delay={0.18}
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-brand-red via-brand-red/75 to-transparent"
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-brand-red via-brand-red/70 to-transparent"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-18 flex flex-col gap-5">
@@ -70,12 +68,7 @@ export default function PageHero({
 
         <MotionReveal delay={0.08} distance={14} className="max-w-3xl flex flex-col gap-3.5">
           <div className="inline-flex items-center gap-2.5">
-            <AnimatedAccentLine
-              immediate
-              origin="left"
-              delay={0.1}
-              className="h-[2px] w-8 bg-brand-red shrink-0"
-            />
+            <span className="h-[2px] w-8 bg-brand-red shrink-0" aria-hidden="true" />
             <span className="text-xs font-semibold uppercase tracking-wider text-inverse-primary">
               {eyebrow}
             </span>

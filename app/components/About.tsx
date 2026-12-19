@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { GuaranteeIcon } from "@/Components/IconMap";
 import MotionReveal, {
-  AnimatedAccentLine,
-  ImageReveal,
   MotionItem,
   MotionStagger,
 } from "@/Components/MotionReveal";
@@ -25,26 +23,26 @@ export default function About({ primaryCtaOverride }: AboutProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Authentic Supplied Roofer Photo */}
-          <ImageReveal className="lg:col-span-5">
+          <MotionReveal direction="right" className="lg:col-span-5">
             <div className="group relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest shadow-sm transition-shadow duration-300 hover:shadow-lg">
               <Image
                 src={siteData.aboutSection.image.src}
                 alt={siteData.aboutSection.image.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                 referrerPolicy="no-referrer"
               />
             </div>
-          </ImageReveal>
+          </MotionReveal>
 
           {/* Editorial Content + 2x2 Trust Grid */}
           <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <MotionReveal delay={0.08} className="md:col-span-7 flex flex-col gap-4">
               <div className="inline-flex items-center gap-2.5">
-                <AnimatedAccentLine
-                  origin="left"
+                <span
                   className="h-[2px] w-8 bg-brand-red shrink-0"
+                  aria-hidden="true"
                 />
                 <span className="text-xs font-semibold uppercase tracking-wider text-primary">
                   {siteData.aboutSection.eyebrow}
@@ -69,7 +67,7 @@ export default function About({ primaryCtaOverride }: AboutProps) {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href={primary.href}
-                  className="cta-shine group inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-primary text-white text-sm font-semibold px-5 py-3 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="group inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-primary text-white text-sm font-semibold px-5 py-3 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span>{primary.label}</span>
                   <ArrowRight

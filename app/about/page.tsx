@@ -6,9 +6,6 @@ import PageHero from "@/Components/PageHero";
 import SectionHeading from "@/Components/SectionHeading";
 import { GuaranteeIcon } from "@/Components/IconMap";
 import MotionReveal, {
-  AnimatedAccentLine,
-  AnimatedCounter,
-  ImageReveal,
   MotionItem,
   MotionStagger,
 } from "@/Components/MotionReveal";
@@ -44,7 +41,7 @@ export default function AboutPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href={siteData.hero.primaryCTA.href}
-            className="cta-shine group inline-flex items-center gap-2 bg-brand-red hover:bg-primary text-white text-sm font-semibold px-5 py-3 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]"
+            className="group inline-flex items-center gap-2 bg-brand-red hover:bg-primary text-white text-sm font-semibold px-5 py-3 rounded-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98]"
           >
             <span>{siteData.hero.primaryCTA.label}</span>
             <ArrowRight
@@ -66,25 +63,22 @@ export default function AboutPage() {
       <section className="py-16 lg:py-20 bg-surface-container-lowest border-b border-outline-variant">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <ImageReveal className="lg:col-span-5">
+            <MotionReveal direction="right" className="lg:col-span-5">
               <div className="group relative aspect-[4/3] w-full rounded-lg overflow-hidden border border-outline-variant bg-surface-container shadow-md">
                 <Image
                   src={siteData.aboutSection.image.src}
                   alt={siteData.aboutSection.image.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
               </div>
-            </ImageReveal>
+            </MotionReveal>
 
             <MotionReveal delay={0.08} className="lg:col-span-7 flex flex-col gap-5">
               <div className="inline-flex items-center gap-2.5">
-                <AnimatedAccentLine
-                  origin="left"
-                  className="h-[2px] w-8 bg-brand-red shrink-0"
-                />
+                <span className="h-[2px] w-8 bg-brand-red shrink-0" aria-hidden="true" />
                 <span className="text-xs font-semibold uppercase tracking-wider text-primary">
                   {about.storyEyebrow}
                 </span>
@@ -115,10 +109,9 @@ export default function AboutPage() {
             {about.stats.map((stat) => (
               <MotionItem key={stat.id} distance={14}>
                 <div className="rounded-lg border border-outline-variant bg-surface-container-low p-6 text-center flex flex-col items-center gap-1.5">
-                  <AnimatedCounter
-                    value={stat.value}
-                    className="font-display text-3xl sm:text-4xl font-extrabold text-brand-red tabular-nums leading-none"
-                  />
+                  <span className="font-display text-3xl sm:text-4xl font-extrabold text-brand-red tabular-nums leading-none">
+                    {stat.value}
+                  </span>
                   <span className="text-xs sm:text-sm font-semibold text-on-surface">
                     {stat.label}
                   </span>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Award, Mail, ShieldCheck, Star } from "lucide-react";
-import MotionReveal, { AnimatedCounter } from "@/Components/MotionReveal";
+import MotionReveal from "@/Components/MotionReveal";
 import { siteData } from "@/Constants/data";
 import AiVoiceTriggerButton from "./AiVoiceTriggerButton";
 
@@ -28,7 +28,7 @@ export default function QuoteCTA() {
         >
           <Link
             href={siteData.quoteCta.primaryCTA.href}
-            className="cta-shine group inline-flex items-center justify-center gap-2 border border-white/90 hover:bg-white hover:text-primary text-white text-sm font-semibold px-6 py-3 rounded-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="group inline-flex items-center justify-center gap-2 border border-white/90 hover:bg-white hover:text-primary text-white text-sm font-semibold px-6 py-3 rounded-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <Mail className="w-4 h-4" aria-hidden="true" />
             <span>{siteData.quoteCta.primaryCTA.label}</span>
@@ -53,10 +53,9 @@ export default function QuoteCTA() {
                   key={badge.id}
                   className="flex flex-col items-center text-center gap-1 transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  <AnimatedCounter
-                    value={badge.value}
-                    className="font-headline text-lg font-extrabold text-on-surface leading-none tabular-nums"
-                  />
+                  <span className="font-headline text-lg font-extrabold text-on-surface leading-none tabular-nums">
+                    {badge.value}
+                  </span>
                   <div className="flex items-center gap-0.5" aria-hidden="true">
                     {Array.from({ length: 5 }).map((_, idx) => (
                       <Star
@@ -82,10 +81,9 @@ export default function QuoteCTA() {
                     className="w-6 h-6 text-brand-charcoal"
                     aria-hidden="true"
                   />
-                  <AnimatedCounter
-                    value={badge.value}
-                    className="font-headline text-base font-extrabold text-on-surface leading-none tabular-nums"
-                  />
+                  <span className="font-headline text-base font-extrabold text-on-surface leading-none tabular-nums">
+                    {badge.value}
+                  </span>
                   <span className="text-[11px] font-semibold text-on-surface-variant leading-tight">
                     {badge.label}
                   </span>
